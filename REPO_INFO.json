@@ -1,0 +1,14 @@
+{
+  "name": "mall4cloud-doc",
+  "system": "mall4cloud",
+  "role": "DOC",
+  "description": "系统文档与数据资产：doc/ 项目文档（架构、环境搭建、二次开发、业务说明）、db/ 数据库初始化脚本（MySQL）、es/ Elasticsearch 索引映射。",
+  "techStack": "Markdown / MySQL SQL / Elasticsearch mapping",
+  "isEntry": false,
+  "allowAgentModify": true,
+  "buildCommand": "",
+  "testCommand": "",
+  "dependsOn": [],
+  "modules": [],
+  "language": "Markdown/SQL"
+}

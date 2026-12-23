@@ -1,0 +1,312 @@
+{
+  "system": "mall4cloud",
+  "source": "https://github.com/shenpe/mall4cloud",
+  "sourceCommit": "2328bbf8284ec6f5b76ee4e4bf78e8b0a63b20d4",
+  "repositories": [
+    {
+      "name": "mall4cloud-common-api",
+      "system": "mall4cloud",
+      "role": "LIBRARY",
+      "description": "公共基础库与服务间契约（16 个子模块）：mall4cloud-common 下 common-core 统一响应/异常/分页/工具、common-database 数据源与 MyBatis、common-cache Redis 缓存、common-security 认证鉴权、common-order 订单通用、common-rocketmq 消息封装；mall4cloud-api 下 10 个 api-* 模块定义服务间 OpenFeign 接口与 DTO（api-auth / api-biz / api-rbac / api-leaf / api-product / api-multishop / api-user / api-order / api-search / api-platform）。common-security 与 common-database 反向依赖部分 api-* 模块，两者须同仓构建，故合并为一个基础仓库。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / OpenFeign / Maven",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests install",
+      "testCommand": "mvn -q test",
+      "dependsOn": [],
+      "modules": [
+        "mall4cloud-common",
+        "mall4cloud-api"
+      ],
+      "language": "Java"
+    },
+    {
+      "name": "mall4cloud-gateway",
+      "system": "mall4cloud",
+      "role": "ENTRY",
+      "description": "Spring Cloud Gateway 统一网关，系统唯一入口。按 Nacos 路由把 /mall4cloud_xxx/** 转发到对应微服务，处理跨域、统一鉴权与接口文档聚合。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud Gateway / Nacos",
+      "isEntry": true,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [],
+      "modules": [
+        "mall4cloud-gateway"
+      ],
+      "language": "Java",
+      "port": 8000
+    },
+    {
+      "name": "mall4cloud-auth",
+      "system": "mall4cloud",
+      "role": "SERVICE",
+      "description": "认证服务：账号登录、验证码、Token 发放与校验。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / Nacos / Maven",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [
+        "mall4cloud-common-api"
+      ],
+      "modules": [
+        "mall4cloud-auth"
+      ],
+      "language": "Java",
+      "port": 9101
+    },
+    {
+      "name": "mall4cloud-rbac",
+      "system": "mall4cloud",
+      "role": "SERVICE",
+      "description": "权限服务：菜单、角色、按钮权限、接口权限。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / Nacos / Maven",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [
+        "mall4cloud-common-api"
+      ],
+      "modules": [
+        "mall4cloud-rbac"
+      ],
+      "language": "Java",
+      "port": 9102
+    },
+    {
+      "name": "mall4cloud-leaf",
+      "system": "mall4cloud",
+      "role": "SERVICE",
+      "description": "分布式 ID 服务（Leaf）：为各业务表提供全局唯一主键。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / Nacos / Maven",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [
+        "mall4cloud-common-api"
+      ],
+      "modules": [
+        "mall4cloud-leaf"
+      ],
+      "language": "Java",
+      "port": 9100
+    },
+    {
+      "name": "mall4cloud-platform",
+      "system": "mall4cloud",
+      "role": "SERVICE",
+      "description": "平台端后台业务：平台用户、系统配置、平台运营相关接口。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / Nacos / Maven",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [
+        "mall4cloud-common-api"
+      ],
+      "modules": [
+        "mall4cloud-platform"
+      ],
+      "language": "Java",
+      "port": 9112
+    },
+    {
+      "name": "mall4cloud-multishop",
+      "system": "mall4cloud",
+      "role": "SERVICE",
+      "description": "商家端后台业务：店铺用户、店铺装修、商家运营相关接口。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / Nacos / Maven",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [
+        "mall4cloud-common-api"
+      ],
+      "modules": [
+        "mall4cloud-multishop"
+      ],
+      "language": "Java",
+      "port": 9103
+    },
+    {
+      "name": "mall4cloud-product",
+      "system": "mall4cloud",
+      "role": "SERVICE",
+      "description": "商品服务：商品、分类、品牌、SKU、库存。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / Nacos / Maven",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [
+        "mall4cloud-common-api"
+      ],
+      "modules": [
+        "mall4cloud-product"
+      ],
+      "language": "Java",
+      "port": 9104
+    },
+    {
+      "name": "mall4cloud-user",
+      "system": "mall4cloud",
+      "role": "SERVICE",
+      "description": "用户服务：用户资料、收货地址、行政区域。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / Nacos / Maven",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [
+        "mall4cloud-common-api"
+      ],
+      "modules": [
+        "mall4cloud-user"
+      ],
+      "language": "Java",
+      "port": 9105
+    },
+    {
+      "name": "mall4cloud-order",
+      "system": "mall4cloud",
+      "role": "SERVICE",
+      "description": "订单服务：订单、订单项、收货地址、发货。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / Nacos / Maven",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [
+        "mall4cloud-common-api"
+      ],
+      "modules": [
+        "mall4cloud-order"
+      ],
+      "language": "Java",
+      "port": 9106
+    },
+    {
+      "name": "mall4cloud-search",
+      "system": "mall4cloud",
+      "role": "SERVICE",
+      "description": "搜索服务：Elasticsearch 检索与 Canal 消息消费（商品/订单索引同步）。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / Elasticsearch / RocketMQ",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [
+        "mall4cloud-common-api"
+      ],
+      "modules": [
+        "mall4cloud-search"
+      ],
+      "language": "Java",
+      "port": 9108
+    },
+    {
+      "name": "mall4cloud-payment",
+      "system": "mall4cloud",
+      "role": "SERVICE",
+      "description": "支付服务：支付信息、支付通知与回调。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / Nacos / Maven",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [
+        "mall4cloud-common-api"
+      ],
+      "modules": [
+        "mall4cloud-payment"
+      ],
+      "language": "Java",
+      "port": 9113
+    },
+    {
+      "name": "mall4cloud-biz",
+      "system": "mall4cloud",
+      "role": "SERVICE",
+      "description": "通用业务服务：文件上传、附件管理等。",
+      "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / MinIO / Maven",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "mvn -q -DskipTests package",
+      "testCommand": "mvn -q test",
+      "dependsOn": [
+        "mall4cloud-common-api"
+      ],
+      "modules": [
+        "mall4cloud-biz"
+      ],
+      "language": "Java",
+      "port": 9000
+    },
+    {
+      "name": "mall4cloud-frontend-platform",
+      "system": "mall4cloud",
+      "role": "FRONTEND",
+      "description": "平台端管理后台（Vue 3 + Vite + Pinia + Element Plus），通过网关访问平台端接口。",
+      "techStack": "Vue 3.5 / Vite 8 / Pinia / Element Plus / pnpm",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "pnpm install && pnpm build",
+      "testCommand": "pnpm run lint",
+      "dependsOn": [
+        "mall4cloud-gateway"
+      ],
+      "modules": [],
+      "language": "JavaScript/Vue"
+    },
+    {
+      "name": "mall4cloud-frontend-multishop",
+      "system": "mall4cloud",
+      "role": "FRONTEND",
+      "description": "商家端管理后台（Vue 3 + Vite + Pinia + Element Plus），通过网关访问商家端接口。",
+      "techStack": "Vue 3.5 / Vite 8 / Pinia / Element Plus / pnpm",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "pnpm install && pnpm build",
+      "testCommand": "pnpm run lint",
+      "dependsOn": [
+        "mall4cloud-gateway"
+      ],
+      "modules": [],
+      "language": "JavaScript/Vue"
+    },
+    {
+      "name": "mall4cloud-frontend-uniapp",
+      "system": "mall4cloud",
+      "role": "FRONTEND",
+      "description": "用户端 uni-app（H5 / 微信小程序 / App），通过网关访问用户端接口。",
+      "techStack": "uni-app (Vue 3) / Vite / pnpm",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "pnpm install && pnpm run build:h5",
+      "testCommand": "pnpm run lint",
+      "dependsOn": [
+        "mall4cloud-gateway"
+      ],
+      "modules": [],
+      "language": "JavaScript/Vue"
+    },
+    {
+      "name": "mall4cloud-doc",
+      "system": "mall4cloud",
+      "role": "DOC",
+      "description": "系统文档与数据资产：doc/ 项目文档（架构、环境搭建、二次开发、业务说明）、db/ 数据库初始化脚本（MySQL）、es/ Elasticsearch 索引映射。",
+      "techStack": "Markdown / MySQL SQL / Elasticsearch mapping",
+      "isEntry": false,
+      "allowAgentModify": true,
+      "buildCommand": "",
+      "testCommand": "",
+      "dependsOn": [],
+      "modules": [],
+      "language": "Markdown/SQL"
+    }
+  ]
+}
